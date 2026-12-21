@@ -10,12 +10,51 @@
         android:layout_height="wrap_content"
         android:layout_gravity="top" />
 
+    <com.manualcam.app.FocusOverlayView
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Barra de ferramentas do topo -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="#66000000"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnLookOn" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+            android:minWidth="0dp" android:minHeight="0dp" android:padding="2dp"
+            android:text="LOOK ✓" android:textColor="#FFFFFF" android:textSize="10sp" />
+        <Button android:id="@+id/btnLookPanel" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+            android:minWidth="0dp" android:minHeight="0dp" android:padding="2dp"
+            android:text="AJUSTAR LOOK" android:textColor="#FFFFFF" android:textSize="10sp" />
+        <Button android:id="@+id/btnGrid" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+            android:minWidth="0dp" android:minHeight="0dp" android:padding="2dp"
+            android:text="GRADE" android:textColor="#FFFFFF" android:textSize="10sp" />
+        <Button android:id="@+id/btnZebra" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+            android:minWidth="0dp" android:minHeight="0dp" android:padding="2dp"
+            android:text="ZEBRA" android:textColor="#FFFFFF" android:textSize="10sp" />
+        <Button android:id="@+id/btnHist" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+            android:minWidth="0dp" android:minHeight="0dp" android:padding="2dp"
+            android:text="HISTOG." android:textColor="#FFFFFF" android:textSize="10sp" />
+        <Button android:id="@+id/btnAf" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+            android:minWidth="0dp" android:minHeight="0dp" android:padding="2dp"
+            android:text="AF AUTO" android:textColor="#FFFFFF" android:textSize="10sp" />
+    </LinearLayout>
+
     <TextView
         android:id="@+id/tvRec"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="top|center_horizontal"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="44dp"
         android:textColor="#FF3B30"
         android:textStyle="bold"
         android:text="" />
@@ -37,36 +76,75 @@
             android:textSize="13sp"
             android:paddingBottom="6dp" />
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="ISO" android:textColor="#FFFFFF" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbIso" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <!-- Controles manuais -->
+        <LinearLayout
+            android:id="@+id/panelControls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="ISO" android:textColor="#FFFFFF" android:textSize="12sp" />
+                <SeekBar android:id="@+id/sbIso" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="SHUTTER" android:textColor="#FFFFFF" android:textSize="12sp" />
+                <SeekBar android:id="@+id/sbShutter" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="FOCO" android:textColor="#FFFFFF" android:textSize="12sp" />
+                <SeekBar android:id="@+id/sbFocus" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="EV" android:textColor="#FFFFFF" android:textSize="12sp" />
+                <SeekBar android:id="@+id/sbEv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="ZOOM" android:textColor="#FFFFFF" android:textSize="12sp" />
+                <SeekBar android:id="@+id/sbZoom" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnMode" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="MANUAL" android:textSize="11sp" />
+                <Spinner android:id="@+id/spWb" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.3" />
+                <Button android:id="@+id/btnRes" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="1080p" android:textSize="11sp" />
+                <Button android:id="@+id/btnCodec" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="HEVC" android:textSize="11sp" />
+            </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="SHUTTER" android:textColor="#FFFFFF" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbShutter" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-        </LinearLayout>
+        <!-- Ajustes do look (aparece no lugar dos controles manuais) -->
+        <LinearLayout
+            android:id="@+id/panelLook"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="FOCO" android:textColor="#FFFFFF" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbFocus" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-        </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <Button android:id="@+id/btnPreset" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:text="PRESET" android:textSize="11sp" />
+                <Button android:id="@+id/btnLookReset" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="RESETAR" android:textSize="11sp" />
+            </LinearLayout>
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="EV" android:textColor="#FFFFFF" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbEv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-        </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <Button android:id="@+id/btnSavePreset" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="SALVAR" android:textSize="11sp" />
+                <Button android:id="@+id/btnDelPreset" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="APAGAR" android:textSize="11sp" />
+                <Button android:id="@+id/btnLut" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="LUT..." android:textSize="11sp" />
+                <Button android:id="@+id/btnNoLut" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="SEM LUT" android:textSize="11sp" />
+            </LinearLayout>
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="ZOOM" android:textColor="#FFFFFF" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbZoom" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-        </LinearLayout>
-
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="6dp">
-            <Button android:id="@+id/btnMode" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="MANUAL" android:textSize="11sp" />
-            <Spinner android:id="@+id/spWb" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.3" />
-            <Button android:id="@+id/btnRes" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="1080p" android:textSize="11sp" />
-            <Button android:id="@+id/btnCodec" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="HEVC" android:textSize="11sp" />
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="230dp">
+                <LinearLayout
+                    android:id="@+id/lookContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
         </LinearLayout>
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginTop="6dp">
